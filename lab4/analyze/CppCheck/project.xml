@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="ignoredReturnValue" severity="warning" msg="Return value of function pending.release() is not used." verbose="Return value of function pending.release() is not used." cwe="252" hash="15777154870289630875" file0="project/src/database.cpp">
+            <location file="project/src/database.cpp" line="40" column="11"/>
+            <symbol>pending.release</symbol>
+        </error>
+        <error id="functionStatic" severity="style" msg="The member function &apos;market::Service::ValidateDraft&apos; can be static." verbose="The member function &apos;market::Service::ValidateDraft&apos; can be static." cwe="398" hash="17824125018554277125" file0="project/src/service.cpp">
+            <location file="project/src/service.cpp" line="281" column="15"/>
+            <location file="project/include/market/service.h" line="70" column="8"/>
+            <symbol>market::Service::ValidateDraft</symbol>
+        </error>
+        <error id="unreadVariable" severity="style" msg="Variable &apos;actor&apos; is assigned a value that is never used." verbose="Variable &apos;actor&apos; is assigned a value that is never used." cwe="563" hash="14354136716316877847" file0="project/src/service.cpp">
+            <location file="project/src/service.cpp" line="466" column="11"/>
+            <symbol>actor</symbol>
+        </error>
+        <error id="functionStatic" severity="style" msg="The member function &apos;market::::Application::ReservationText&apos; can be static." verbose="The member function &apos;market::::Application::ReservationText&apos; can be static." cwe="398" hash="1645969488754617207" file0="project/src/ui.cpp">
+            <location file="project/src/ui.cpp" line="672" column="26"/>
+            <location file="project/src/ui.cpp" line="220" column="15"/>
+            <symbol>market::::Application::ReservationText</symbol>
+        </error>
+        <error id="constVariable" severity="style" msg="Variable &apos;x&apos; can be declared as const array" verbose="Variable &apos;x&apos; can be declared as const array" cwe="398" hash="18197804493892584218" file0="project/src/ui.cpp">
+            <location file="project/src/ui.cpp" line="340" column="7" info="Variable &apos;x&apos; can be declared as const array"/>
+            <symbol>x</symbol>
+        </error>
+        <error id="constVariable" severity="style" msg="Variable &apos;label_widths&apos; can be declared as const array" verbose="Variable &apos;label_widths&apos; can be declared as const array" cwe="398" hash="2291572650711236746" file0="project/src/ui.cpp">
+            <location file="project/src/ui.cpp" line="341" column="7" info="Variable &apos;label_widths&apos; can be declared as const array"/>
+            <symbol>label_widths</symbol>
+        </error>
+        <error id="useStlAlgorithm" severity="style" msg="Consider using std::accumulate algorithm instead of a raw loop." verbose="Consider using std::accumulate algorithm instead of a raw loop." cwe="398" hash="7646359668681033714" file0="project/src/ui.cpp">
+            <location file="project/src/ui.cpp" line="132" column="14"/>
+        </error>
+    </errors>
+</results>

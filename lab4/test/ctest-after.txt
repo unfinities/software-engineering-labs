@@ -1,0 +1,46 @@
+UpdateCTestConfiguration  from :<workspace>/work/lab4/build/DartConfiguration.tcl
+Parse Config file:<workspace>/work/lab4/build/DartConfiguration.tcl
+Test project <workspace>/work/lab4/build
+Constructing a list of tests
+Done constructing a list of tests
+Updating test list for fixtures
+Added 0 tests to meet fixture requirements
+Checking test dependency graph...
+Checking test dependency graph end
+test 1
+    Start 1: reliability_regressions
+
+1: Test command: <workspace>\work\lab4\build\reliability_tests.exe
+1: Working Directory: <workspace>/work/lab4/build
+1: Test timeout computed to be: 1500
+1: PASS R1: invalid UTF-8 rejected without persistence
+1: PASS R2: failed constructor released SQLite handle
+1/4 Test #1: reliability_regressions ..........   Passed    8.48 sec
+test 2
+    Start 2: business_rules
+
+2: Test command: <workspace>\work\lab4\build\market_tests.exe
+2: Working Directory: <workspace>/work/lab4/build
+2: Test timeout computed to be: 180
+2: PASS 462 assertions; 10 rounds x 20 independent connections; privacy, transactions, replay, restart.
+2/4 Test #2: business_rules ...................   Passed   17.05 sec
+test 3
+    Start 3: validation_boundaries
+
+3: Test command: <workspace>\work\lab4\build\validation_tests.exe
+3: Working Directory: <workspace>/work/lab4/build
+3: Test timeout computed to be: 1500
+3: PASS 32 validation cases (21 price + 11 date)
+3/4 Test #3: validation_boundaries ............   Passed    0.54 sec
+test 4
+    Start 4: six_module_integration
+
+4: Test command: <workspace>\work\lab4\build\integration_tests.exe
+4: Working Directory: <workspace>/work/lab4/build
+4: Test timeout computed to be: 1500
+4: PASS integration: authentication -> catalog -> moderation -> reservation -> statistics -> audit -> SQLite persistence; contact privacy
+4/4 Test #4: six_module_integration ...........   Passed    1.57 sec
+
+100% tests passed out of 4
+
+Total Test time (real) =  27.67 sec

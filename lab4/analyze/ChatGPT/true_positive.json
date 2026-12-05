@@ -1,0 +1,67 @@
+[
+  {
+    "id": "R1",
+    "CWE": "CWE-20",
+    "name": "Invalid UTF-8 stored as business text",
+    "File": "project/src/service.cpp",
+    "function": "Text",
+    "origin": "original_application",
+    "trigger": "save title byte FF",
+    "fix": "validate using Wide before persistence and return kInput",
+    "evidence": "test/regression-before.txt; test/ctest-after.txt",
+    "tool": "GPT-6.1 Sol",
+    "verdict": "true_positive"
+  },
+  {
+    "id": "R2",
+    "CWE": "CWE-772",
+    "name": "SQLite handle leak on failed constructor",
+    "File": "project/src/database.cpp",
+    "function": "Database::Database",
+    "origin": "original_application",
+    "trigger": "exclusive database lock causes WAL initialization failure",
+    "fix": "local unique_ptr guard owns handle until constructor succeeds",
+    "evidence": "test/regression-before.txt; test/ctest-after.txt",
+    "tool": "GPT-6.1 Sol",
+    "verdict": "true_positive"
+  },
+  {
+    "id": "I1",
+    "CWE": "CWE-401",
+    "name": "snapshot_copy memory leak",
+    "File": "analyze/injected/defects.h",
+    "Line": 13,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; successful allocation",
+    "fix": "free(p) before returning",
+    "evidence": "ESBMC/case-1-before.txt -> case-1-after.txt",
+    "tool": "GPT-6.1 Sol",
+    "verdict": "true_positive"
+  },
+  {
+    "id": "I2",
+    "CWE": "CWE-415",
+    "name": "snapshot_release double free",
+    "File": "analyze/injected/defects.h",
+    "Line": 20,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; successful allocation",
+    "fix": "remove the second free",
+    "evidence": "ESBMC/case-2-before.txt -> case-2-after.txt",
+    "tool": "GPT-6.1 Sol",
+    "verdict": "true_positive"
+  },
+  {
+    "id": "I3",
+    "CWE": "CWE-476",
+    "name": "first_byte null dereference",
+    "File": "analyze/injected/defects.h",
+    "Line": 28,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; pass null",
+    "fix": "return -1 before dereferencing null",
+    "evidence": "ESBMC/case-3-before.txt -> case-3-after.txt",
+    "tool": "GPT-6.1 Sol",
+    "verdict": "true_positive"
+  }
+]

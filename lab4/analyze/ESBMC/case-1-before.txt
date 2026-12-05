@@ -1,0 +1,52 @@
+ESBMC version 8.8.0 64-bit x86_64 windows
+Target: 64-bit little-endian x86_64-unknown-windows with esbmclibc
+Parsing analyze/injected/verify.c
+Converting
+WARNING: no definition for external symbol errno declared at file C:/esbmc-vfs/libc/library/stdlib.c line 21 column 1
+Generating GOTO Program
+GOTO program creation time: 0.150s
+GOTO program processing time: 0.002s
+Starting Bounded Model Checking
+Symex completed in: 0.001s (39 assignments)
+Caching time: 0.000s (removed 5 assertions)
+Slicing time: 0.000s (removed 25 assignments)
+Generated 13 VCC(s), 4 remaining after simplification (9 assignments)
+No solver specified; defaulting to z3
+Encoding remaining VCC(s) using bit-vector/floating-point arithmetic
+Encoding to solver time: 0.000s
+Solving with solver Z3 v4.13.3
+Runtime decision procedure: 0.007s
+Building error trace
+
+[Counterexample]
+
+
+State 1 file analyze/injected\defects.h line 6 column 3 function snapshot_copy thread 0
+----------------------------------------------------
+  p = (signed int *)(&dynamic_1_value)
+
+State 5 file analyze/injected/verify.c line 13 column 1 function main thread 0
+----------------------------------------------------
+Violated property:
+  file analyze/injected/verify.c line 13 column 1 function main
+  dereference failure: forgotten memory: dynamic_1_value
+  CWE: CWE-401
+
+
+** Results:
+analyze/injected/verify.c, function main
+  FAILED       [main.memory-leak.1]                          line 13  dereference failure: forgotten memory: dynamic_1_value
+analyze/injected\defects.h, function snapshot_copy
+  PASSED       [snapshot_copy.heap-object-out-of-bounds.1]   line  8  dereference failure: Access to object out of bounds: heap object
+  PASSED       [snapshot_copy.assertion.1]                   line  8  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [snapshot_copy.null-pointer-dereference.1]    line  8  dereference failure: NULL pointer
+  NOT CHECKED  [snapshot_copy.invalidated-dynamic-object.1]  line  8  dereference failure: invalidated dynamic object
+  PASSED       [snapshot_copy.heap-object-out-of-bounds.2]   line  9  dereference failure: Access to object out of bounds: heap object
+  PASSED       [snapshot_copy.assertion.2]                   line  9  dereference failure: Incorrect alignment when accessing data object
+  NOT CHECKED  [snapshot_copy.null-pointer-dereference.2]    line  9  dereference failure: NULL pointer
+  NOT CHECKED  [snapshot_copy.invalidated-dynamic-object.2]  line  9  dereference failure: invalidated dynamic object
+
+** 1 of 9 properties failed, 4 passed, 4 not checked
+   (this mode stops at the first violation; use --multi-property for a verdict on every property)
+
+VERIFICATION FAILED

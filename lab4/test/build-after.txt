@@ -1,0 +1,15 @@
+[ 10%] Built target sqlite
+[ 15%] Building CXX object CMakeFiles/market_core.dir/src/database.cpp.obj
+[ 21%] Building CXX object CMakeFiles/market_core.dir/src/service.cpp.obj
+[ 26%] Linking CXX static library libmarket_core.a
+[ 36%] Built target market_core
+[ 42%] Linking CXX executable reliability_tests.exe
+[ 47%] Linking CXX executable CampusMarket.exe
+[ 52%] Linking CXX executable market_tests.exe
+[ 57%] Linking CXX executable validation_tests.exe
+[ 63%] Built target reliability_tests
+[ 68%] Built target validation_tests
+[ 73%] Built target market_tests
+[ 89%] Built target CampusMarket
+[ 94%] Linking CXX executable integration_tests.exe
+[100%] Built target integration_tests

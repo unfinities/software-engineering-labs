@@ -1,0 +1,25 @@
+{
+  "unit": "selected unique defect reports, not all warnings",
+  "samples": {
+    "CppCheck": {
+      "TP": 3,
+      "FP": 0
+    },
+    "ESBMC": {
+      "TP": 3,
+      "FP": 0
+    },
+    "ChatGPT": {
+      "TP": 5,
+      "FP": 0
+    }
+  },
+  "reported_false_discovery_fraction": "FP/(TP+FP); all selected samples 0%, not an estimate of global false-positive rate",
+  "planted_defect_recall": {
+    "CppCheck": "3/3",
+    "ESBMC": "3/3",
+    "ChatGPT": "3/3"
+  },
+  "excluded": "Cppcheck style suggestions and duplicate reports are kept in XML but not treated as runtime/security defect reports. No unsupported fake false positive was added.",
+  "limits": "Small selected sample; no TN population; cannot compute FP/(FP+TN). ESBMC verifies only three fixture harnesses."
+}

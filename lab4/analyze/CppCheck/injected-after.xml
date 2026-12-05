@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="duplicateExpressionTernary" severity="style" msg="Same expression in both branches of ternary operator." verbose="Finding the same expression in both branches of ternary operator is suspicious as the same code is executed regardless of the condition." cwe="398" hash="1507870512685016532" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="7" column="35"/>
+        </error>
+        <error id="memleak" severity="error" msg="Memory leak: p" verbose="Memory leak: p" cwe="401" hash="14385138868215136778" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="13" column="3"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="doubleFree" severity="error" msg="Memory pointed to by &apos;p&apos; is freed twice." verbose="Memory pointed to by &apos;p&apos; is freed twice." cwe="415" hash="9144747315161593755" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="20" column="3"/>
+            <location file="analyze/injected/defects.h" line="18" column="3"/>
+            <symbol>p</symbol>
+        </error>
+    </errors>
+</results>

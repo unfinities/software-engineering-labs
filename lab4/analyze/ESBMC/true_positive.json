@@ -1,0 +1,44 @@
+[
+  {
+    "id": "I1",
+    "CWE": "CWE-401",
+    "name": "snapshot_copy memory leak",
+    "File": "analyze/injected/defects.h",
+    "Line": 13,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; successful allocation",
+    "fix": "free(p) before returning",
+    "evidence": "ESBMC/case-1-before.txt -> case-1-after.txt",
+    "tool": "ESBMC",
+    "verdict": "true_positive",
+    "raw_report": "case-1-before.txt"
+  },
+  {
+    "id": "I2",
+    "CWE": "CWE-415",
+    "name": "snapshot_release double free",
+    "File": "analyze/injected/defects.h",
+    "Line": 20,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; successful allocation",
+    "fix": "remove the second free",
+    "evidence": "ESBMC/case-2-before.txt -> case-2-after.txt",
+    "tool": "ESBMC",
+    "verdict": "true_positive",
+    "raw_report": "case-2-before.txt"
+  },
+  {
+    "id": "I3",
+    "CWE": "CWE-476",
+    "name": "first_byte null dereference",
+    "File": "analyze/injected/defects.h",
+    "Line": 28,
+    "origin": "deliberately_injected",
+    "trigger": "compile with BROKEN; pass null",
+    "fix": "return -1 before dereferencing null",
+    "evidence": "ESBMC/case-3-before.txt -> case-3-after.txt",
+    "tool": "ESBMC",
+    "verdict": "true_positive",
+    "raw_report": "case-3-before.txt"
+  }
+]

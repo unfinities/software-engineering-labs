@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="duplicateExpressionTernary" severity="style" msg="Same expression in both branches of ternary operator." verbose="Finding the same expression in both branches of ternary operator is suspicious as the same code is executed regardless of the condition." cwe="398" hash="1507870512685016532" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="7" column="35"/>
+        </error>
+    </errors>
+</results>

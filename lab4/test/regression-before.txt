@@ -1,0 +1,2 @@
+FAIL R1: invalid UTF-8 persisted instead of input rejection
+FAIL R2: failed constructor retained SQLite file handle

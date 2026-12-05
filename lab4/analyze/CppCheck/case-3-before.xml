@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;first_byte(0)==-1&apos; is always false" verbose="Condition &apos;first_byte(0)==-1&apos; is always false" cwe="570" hash="14146594983607656382" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="11" column="24" info="Condition &apos;first_byte(0)==-1&apos; is always false"/>
+            <location file="analyze/injected/verify.c" line="11" column="20" info="Calling function &apos;first_byte&apos; returns !&lt;=-1"/>
+        </error>
+        <error id="memleak" severity="error" msg="Memory leak: p" verbose="Memory leak: p" cwe="401" hash="14385138868215136778" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="13" column="3"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="doubleFree" severity="error" msg="Memory pointed to by &apos;p&apos; is freed twice." verbose="Memory pointed to by &apos;p&apos; is freed twice." cwe="415" hash="9144747315161593755" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="20" column="3"/>
+            <location file="analyze/injected/defects.h" line="18" column="3"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="nullPointer" severity="warning" msg="Possible null pointer dereference: p" verbose="Possible null pointer dereference: p" cwe="476" hash="17485578187410708054" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="28" column="11" info="Null pointer dereference"/>
+            <location file="analyze/injected/verify.c" line="11" column="21" info="Calling function &apos;first_byte&apos;, 1st argument &apos;0&apos; value is 0"/>
+            <symbol>p</symbol>
+        </error>
+        <error id="duplicateExpressionTernary" severity="style" msg="Same expression in both branches of ternary operator." verbose="Finding the same expression in both branches of ternary operator is suspicious as the same code is executed regardless of the condition." cwe="398" hash="11181367920513467716" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="11" column="34"/>
+        </error>
+        <error id="ctunullpointer" severity="error" msg="Null pointer dereference: p" verbose="Null pointer dereference: p" cwe="476" hash="6778388932417496933" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="28" column="11" info="Dereferencing argument p that is null"/>
+            <location file="analyze/injected/verify.c" line="11" column="20" info="Calling function first_byte, 1st argument is null"/>
+        </error>
+    </errors>
+</results>

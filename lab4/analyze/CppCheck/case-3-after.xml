@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<results version="2">
+    <cppcheck version="2.22.0"/>
+    <errors>
+        <error id="knownConditionTrueFalse" severity="style" msg="Condition &apos;first_byte(0)==-1&apos; is always true" verbose="Condition &apos;first_byte(0)==-1&apos; is always true" cwe="571" hash="7304529653676017177" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="11" column="24" info="Condition &apos;first_byte(0)==-1&apos; is always true"/>
+            <location file="analyze/injected/verify.c" line="11" column="20" info="Calling function &apos;first_byte&apos; returns -1"/>
+        </error>
+        <error id="duplicateExpressionTernary" severity="style" msg="Same expression in both branches of ternary operator." verbose="Finding the same expression in both branches of ternary operator is suspicious as the same code is executed regardless of the condition." cwe="398" hash="11181367920513467716" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/verify.c" line="11" column="34"/>
+        </error>
+    </errors>
+</results>
