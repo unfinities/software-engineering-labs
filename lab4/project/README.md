@@ -6,5 +6,5 @@ Windows C++20、Win32 GUI、SQLite。以实验三为基线，新增输入编码�
 程序为 `build-lab4/Release/CampusMarket.exe`（MSVC），MinGW 在构建目录根部。
 第一次运行通过注册页初始化管理员，默认没有固定密码。可使用 `--data-dir <独立目录>` 隔离测试数据。
 SQLite 源码可通过 `-DSQLITE_SOURCE_DIR=<离线目录>` 指定，未指定则按哈希校验下载。
-`validation.cpp` 为生产价格/日期校验，Linux 上直接由 libFuzzer 测试。
-刻意植入缺陷仅在实验目录 `../analyze/injected`，不属于此应用的任何构建目标。
+`validation.cpp` 为生产价格与日期校验，供应用和两种模糊测试驱动共用。
+`../analyze/injected` 存放独立的积分、库存与折扣业务样本。应用构建只使用 `project/` 内的代码。

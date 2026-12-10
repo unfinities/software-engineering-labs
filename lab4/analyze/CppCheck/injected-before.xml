@@ -2,17 +2,15 @@
 <results version="2">
     <cppcheck version="2.22.0"/>
     <errors>
-        <error id="memleak" severity="error" msg="Memory leak: p" verbose="Memory leak: p" cwe="401" hash="14385138868215136778" file0="analyze/injected/verify.c">
-            <location file="analyze/injected/defects.h" line="13" column="3"/>
-            <symbol>p</symbol>
+        <error id="incorrectLogicOperator" severity="warning" msg="Logical conjunction always evaluates to false: whole_yuan &gt;= 10 &amp;&amp; whole_yuan &lt; 10." verbose="Logical conjunction always evaluates to false: whole_yuan &gt;= 10 &amp;&amp; whole_yuan &lt; 10. Are these conditions necessary? Did you intend to use || instead? Are the numbers correct? Are you comparing the correct variables?" cwe="570" hash="8565362411691181636" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="7" column="24"/>
         </error>
-        <error id="doubleFree" severity="error" msg="Memory pointed to by &apos;p&apos; is freed twice." verbose="Memory pointed to by &apos;p&apos; is freed twice." cwe="415" hash="9144747315161593755" file0="analyze/injected/verify.c">
-            <location file="analyze/injected/defects.h" line="20" column="3"/>
-            <location file="analyze/injected/defects.h" line="18" column="3"/>
-            <symbol>p</symbol>
+        <error id="duplicateBranch" severity="style" msg="Found duplicate branches for &apos;if&apos; and &apos;else&apos;." verbose="Finding the same code in an &apos;if&apos; and related &apos;else&apos; branch is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" hash="6490063448468970096" inconclusive="true" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="15" column="3"/>
+            <location file="analyze/injected/defects.h" line="17" column="5"/>
         </error>
-        <error id="duplicateExpressionTernary" severity="style" msg="Same expression in both branches of ternary operator." verbose="Finding the same expression in both branches of ternary operator is suspicious as the same code is executed regardless of the condition." cwe="398" hash="1507870512685016532" file0="analyze/injected/verify.c">
-            <location file="analyze/injected/verify.c" line="7" column="35"/>
+        <error id="oppositeExpression" severity="style" msg="Opposite expression on both sides of &apos;&amp;&amp;&apos;." verbose="Finding the opposite expression on both sides of an operator is suspicious and might indicate a cut and paste or logic error. Please examine this code carefully to determine if it is correct." cwe="398" hash="10296171123139321739" file0="analyze/injected/verify.c">
+            <location file="analyze/injected/defects.h" line="7" column="24"/>
         </error>
     </errors>
 </results>

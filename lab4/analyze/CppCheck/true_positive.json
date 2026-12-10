@@ -1,44 +1,21 @@
-[
-  {
-    "id": "I1",
-    "CWE": "CWE-401",
-    "name": "snapshot_copy memory leak",
+{
+  "B01": {
+    "name": "积分阈值分支永远不成立",
+    "CWE": "CWE-570",
     "File": "analyze/injected/defects.h",
-    "Line": 13,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "free(p) before returning",
-    "evidence": "ESBMC/case-1-before.txt -> case-1-after.txt",
-    "tool": "CppCheck",
-    "verdict": "true_positive",
-    "raw_report": "case-1-before.xml"
+    "Line": 7,
+    "At": "whole_yuan >= 10 && whole_yuan < 10",
+    "source": "injected-before.xml",
+    "diagnostic": "incorrectLogicOperator",
+    "check": "oppositeExpression 为同一缺陷的重复诊断。修复后两条提示均消失。"
   },
-  {
-    "id": "I2",
-    "CWE": "CWE-415",
-    "name": "snapshot_release double free",
+  "B02": {
+    "name": "有货分支返回无货",
     "File": "analyze/injected/defects.h",
-    "Line": 20,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "remove the second free",
-    "evidence": "ESBMC/case-2-before.txt -> case-2-after.txt",
-    "tool": "CppCheck",
-    "verdict": "true_positive",
-    "raw_report": "case-2-before.xml"
-  },
-  {
-    "id": "I3",
-    "CWE": "CWE-476",
-    "name": "first_byte null dereference",
-    "File": "analyze/injected/defects.h",
-    "Line": 28,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; pass null",
-    "fix": "return -1 before dereferencing null",
-    "evidence": "ESBMC/case-3-before.txt -> case-3-after.txt",
-    "tool": "CppCheck",
-    "verdict": "true_positive",
-    "raw_report": "case-3-before.xml"
+    "Line": 17,
+    "At": "正库存分支返回 0",
+    "source": "injected-before.xml",
+    "diagnostic": "duplicateBranch (inconclusive)",
+    "check": "两分支返回相同值。业务规则要求剩余量大于 0 时返回 1。修复后提示消失。"
   }
-]
+}

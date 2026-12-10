@@ -1,17 +1,22 @@
 {
-  "date": "2026-12-05",
+  "date": "2026-12-10",
   "os": "Windows x64",
-  "compiler": "GCC 16.2.0 w64devkit",
-  "cppcheck": "2.22.0 built from official tag",
-  "esbmc": "8.8.0 Windows; Z3 4.13.3",
+  "compiler": "MinGW GCC 16.2.0 (w64devkit)",
+  "cppcheck": "2.22.0",
+  "esbmc": "8.8.0",
   "cmake": "4.4.5",
-  "sqlite": "3.54.1; same source as lab3",
+  "sqlite": "3.54.1 (offline source)",
   "baseline": "4f5864ddc6bf0e83d8ec0aac153f4d2263f9d200",
   "unit_price_cases": 21,
   "unit_date_cases": 11,
   "original_business_assertions": 462,
   "ctest_suites": 4,
-  "formal_scope": "isolated C-compatible C++ memory-management fixtures; not full GUI verification",
-  "coverage_claim": "Meets >10 cases option for ParseMoney; no invented coverage percentage",
-  "performance": "Does not establish REQ-026 full 20-user performance acceptance."
+  "integrated_modules": 7,
+  "formal_scope": "Three isolated business properties, each verified for inputs in [0,10000].",
+  "native_fuzz": {
+    "seed": 42,
+    "inputs": 50007,
+    "mutations": 50000
+  },
+  "github_ci": "Workflow updated locally. Remote execution and screenshot pending approval."
 }

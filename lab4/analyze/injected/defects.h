@@ -1,30 +1,34 @@
-// Deliberately defective teaching fixtures. NEVER linked into CampusMarket.
-#ifndef LAB4_DEFECTS_H_
-#define LAB4_DEFECTS_H_
-#include <stdlib.h>
-static inline int snapshot_copy(void) {
-  int *p = (int *)malloc(sizeof(int));
-  if (!p) return 0;
-  *p = 7;
-  int value = *p;
-#ifndef BROKEN
-  free(p);
-#endif
-  return value;
-}
-static inline int snapshot_release(void) {
-  int *p = (int *)malloc(sizeof(int));
-  if (!p) return 0;
-  free(p);
+#ifndef LAB4_DEFECTS_H
+#define LAB4_DEFECTS_H
+
+/* Isolated business rules for the before/after analysis samples. */
+static unsigned loyalty_points(unsigned whole_yuan) {
 #ifdef BROKEN
-  free(p);
+  if (whole_yuan >= 10 && whole_yuan < 10) return 2;
+#else
+  if (whole_yuan >= 10) return 2;
 #endif
   return 1;
 }
-static inline int first_byte(const unsigned char *p) {
-#ifndef BROKEN
-  if (!p) return -1;
+
+static unsigned in_stock(unsigned remaining) {
+  if (remaining == 0) {
+    return 0;
+  } else {
+#ifdef BROKEN
+    return 0;
+#else
+    return 1;
 #endif
-  return *p;
+  }
 }
+
+static unsigned discounted_price(unsigned cents) {
+#ifdef BROKEN
+  return cents - (cents / 100) * 10;
+#else
+  return cents - cents / 10;
+#endif
+}
+
 #endif

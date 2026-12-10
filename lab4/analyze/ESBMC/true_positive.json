@@ -1,44 +1,44 @@
-[
-  {
-    "id": "I1",
-    "CWE": "CWE-401",
-    "name": "snapshot_copy memory leak",
+{
+  "B01": {
+    "name": "积分阈值",
     "File": "analyze/injected/defects.h",
-    "Line": 13,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "free(p) before returning",
-    "evidence": "ESBMC/case-1-before.txt -> case-1-after.txt",
-    "tool": "ESBMC",
-    "verdict": "true_positive",
-    "raw_report": "case-1-before.txt"
+    "Line": 7,
+    "At": "满 10 元的分支不可达",
+    "property": "[0,10000] 内满 10 元返回 2，否则返回 1",
+    "example": 1809,
+    "expected": 2,
+    "before": 1,
+    "source": [
+      "case-1-before.txt",
+      "case-1-after.txt"
+    ]
   },
-  {
-    "id": "I2",
-    "CWE": "CWE-415",
-    "name": "snapshot_release double free",
+  "B02": {
+    "name": "库存状态",
     "File": "analyze/injected/defects.h",
-    "Line": 20,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "remove the second free",
-    "evidence": "ESBMC/case-2-before.txt -> case-2-after.txt",
-    "tool": "ESBMC",
-    "verdict": "true_positive",
-    "raw_report": "case-2-before.txt"
+    "Line": 19,
+    "At": "正库存分支返回 0",
+    "property": "[0,10000] 内正库存返回 1",
+    "example": 1809,
+    "expected": 1,
+    "before": 0,
+    "source": [
+      "case-2-before.txt",
+      "case-2-after.txt"
+    ]
   },
-  {
-    "id": "I3",
-    "CWE": "CWE-476",
-    "name": "first_byte null dereference",
+  "B03": {
+    "name": "折扣按整元截断",
     "File": "analyze/injected/defects.h",
     "Line": 28,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; pass null",
-    "fix": "return -1 before dereferencing null",
-    "evidence": "ESBMC/case-3-before.txt -> case-3-after.txt",
-    "tool": "ESBMC",
-    "verdict": "true_positive",
-    "raw_report": "case-3-before.txt"
+    "At": "cents - (cents / 100) * 10",
+    "property": "[0,10000] 分的应付金额为 ceil(90% × 金额)",
+    "example": 8019,
+    "expected": 7218,
+    "before": 7219,
+    "source": [
+      "case-3-before.txt",
+      "case-3-after.txt"
+    ]
   }
-]
+}

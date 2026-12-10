@@ -1,1 +1,11 @@
-[]
+{
+  "FP01": {
+    "name": "忽略返回值的告警未指向实际缺陷",
+    "File": "project/src/database.cpp",
+    "Line": 40,
+    "At": "pending.release();",
+    "source": "project.xml",
+    "diagnostic": "ignoredReturnValue",
+    "check": "告警准确指出返回值未被读取。该调用用来解除局部守卫的所有权，handle_ 已保存相同句柄，成功构造后由 Database 析构释放。按运行正确性判为误报。"
+  }
+}

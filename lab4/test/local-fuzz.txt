@@ -1,0 +1,6 @@
+PRNG seed 42, 7 starting inputs, 50000 mutations
+Production price and date parsers: PASS 50007 inputs
+Before repair: process exit 3, input #40, ASCII '30', B01 loyalty threshold mismatch
+Before repair replay: process exit 3, B01 loyalty threshold mismatch
+After repair replay: PASS 1 inputs
+After repair full corpus: PASS 50007 inputs

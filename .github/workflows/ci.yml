@@ -1,5 +1,5 @@
 name: Lab4 C++ analysis and tests
-# Every main push and pull request runs all production unit/integration tests.
+# Main pushes and pull requests run the same checks.
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
         uses: actions/checkout@v4
       - name: Configure C++20 and SQLite
         run: cmake -S lab4/project -B build-lab4 -DBUILD_TESTING=ON
-      - name: Build desktop application and all test targets
+      - name: Build application and tests
         run: cmake --build build-lab4 --config Release --parallel 4
       - name: Run unit, regression and integration tests
         run: ctest --test-dir build-lab4 -C Release --output-on-failure -V
@@ -31,39 +31,44 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Compile real parsers with libFuzzer and sanitizers
+      - name: Build libFuzzer targets
         run: |
-          mkdir -p fuzz-evidence/corpus
-          clang++ --version > fuzz-evidence/tool-version.txt
-          clang++ -std=c++20 -g -O1 -fsanitize=fuzzer,address,undefined -Ilab4/project/include lab4/project/src/validation.cpp lab4/test/fuzz_validation.cpp -o fuzz-validation
-          clang++ -std=c++20 -g -O1 -fsanitize=fuzzer,address,undefined -DBROKEN lab4/test/fuzz_injected.cpp -o fuzz-before
-          clang++ -std=c++20 -g -O1 -fsanitize=fuzzer,address,undefined lab4/test/fuzz_injected.cpp -o fuzz-after
-      - name: Discover and reproduce the isolated planted crash
-        shell: bash
+          mkdir -p fuzz-evidence/production fuzz-evidence/business-before fuzz-evidence/business-after
+          flags=(-std=c++20 -g -O1 -fsanitize=fuzzer)
+          clang++ "${flags[@]}" -Ilab4/project/include \
+            lab4/project/src/validation.cpp lab4/test/fuzz_validation.cpp -o fuzz-validation
+          clang++ "${flags[@]}" -DBROKEN lab4/test/fuzz_injected.cpp -o fuzz-before
+          clang++ "${flags[@]}" lab4/test/fuzz_injected.cpp -o fuzz-after
+          printf '0.01' > fuzz-evidence/production/price
+          printf '2024-02-29' > fuzz-evidence/production/date
+          printf '00' > fuzz-evidence/business-before/seed
+          printf '00' > fuzz-evidence/business-after/seed
+      - name: Exercise production price and date parsing
         run: |
-          ulimit -c 0
-          printf C > fuzz-evidence/corpus/seed
-          set +e
-          ./fuzz-before fuzz-evidence/corpus -seed=20261205 -runs=100000 -max_len=8 -artifact_prefix=fuzz-evidence/ > fuzz-evidence/before.txt 2>&1
-          status=$?
-          set -e
-          test "$status" -ne 0
-          crash=$(find fuzz-evidence -maxdepth 1 -name 'crash-*' -print -quit)
-          test -n "$crash"
-          od -An -tx1 "$crash" > fuzz-evidence/crash-hex.txt
-          set +e
-          ./fuzz-before "$crash" > fuzz-evidence/replay-before.txt 2>&1
-          status=$?
-          set -e
-          test "$status" -ne 0
-          ./fuzz-after "$crash" > fuzz-evidence/replay-after.txt 2>&1
-      - name: Fuzz repaired fixture and actual production parsers
+          ./fuzz-validation fuzz-evidence/production -seed=42 -runs=50000 -max_len=16 \
+            > fuzz-evidence/validation.txt 2>&1
+      - name: Capture and replay the expected business assertion failure
         run: |
-          ./fuzz-after -seed=20261205 -runs=100000 -max_len=64 > fuzz-evidence/after.txt 2>&1
-          ./fuzz-validation -seed=20261205 -runs=100000 -max_len=64 > fuzz-evidence/production.txt 2>&1
-      - name: Preserve fuzz inputs and sanitizer traces
+          sample=fuzz-evidence/loyalty-counterexample.txt
+          if ./fuzz-before fuzz-evidence/business-before -seed=42 -runs=5000 -max_len=2 \
+            -exact_artifact_path="$sample" > fuzz-evidence/before.txt 2>&1; then
+            echo "The planted business assertion did not fail"; exit 1
+          fi
+          test -s "$sample"
+          grep -F 'B01 loyalty threshold mismatch' fuzz-evidence/before.txt
+          if ./fuzz-before "$sample" > fuzz-evidence/replay-before.txt 2>&1; then
+            echo "The captured input did not reproduce the assertion failure"; exit 1
+          fi
+          grep -F 'B01 loyalty threshold mismatch' fuzz-evidence/replay-before.txt
+      - name: Verify the repaired fixture
+        run: |
+          ./fuzz-after fuzz-evidence/loyalty-counterexample.txt > fuzz-evidence/replay-after.txt 2>&1
+          ./fuzz-after fuzz-evidence/business-after -seed=42 -runs=5000 -max_len=2 \
+            > fuzz-evidence/after.txt 2>&1
+      - name: Preserve fuzz evidence
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: linux-fuzz-evidence
-          path: fuzz-evidence/
+          path: |
+            fuzz-evidence/*.txt

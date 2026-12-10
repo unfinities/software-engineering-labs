@@ -1,67 +1,42 @@
-[
-  {
-    "id": "R1",
-    "CWE": "CWE-20",
-    "name": "Invalid UTF-8 stored as business text",
+{
+  "R1": {
+    "name": "异常编码流入草稿",
     "File": "project/src/service.cpp",
-    "function": "Text",
-    "origin": "original_application",
-    "trigger": "save title byte FF",
-    "fix": "validate using Wide before persistence and return kInput",
-    "evidence": "test/regression-before.txt; test/ctest-after.txt",
-    "tool": "GPT-6.1 Sol",
-    "verdict": "true_positive"
+    "Line": 26,
+    "At": "Text 在数据入库前校验 UTF-8",
+    "scope": "实验三基线的实际项目缺陷",
+    "evidence": "test/regression-before.txt / test/ctest-after.txt 的 R1"
   },
-  {
-    "id": "R2",
-    "CWE": "CWE-772",
-    "name": "SQLite handle leak on failed constructor",
+  "R2": {
+    "name": "构造失败后数据库句柄未及时关闭",
     "File": "project/src/database.cpp",
-    "function": "Database::Database",
-    "origin": "original_application",
-    "trigger": "exclusive database lock causes WAL initialization failure",
-    "fix": "local unique_ptr guard owns handle until constructor succeeds",
-    "evidence": "test/regression-before.txt; test/ctest-after.txt",
-    "tool": "GPT-6.1 Sol",
-    "verdict": "true_positive"
+    "Line": 22,
+    "At": "打开连接后在初始化期间使用局部所有权守卫",
+    "scope": "实验三基线的实际项目缺陷",
+    "evidence": "test/regression-before.txt / test/ctest-after.txt 的 R2"
   },
-  {
-    "id": "I1",
-    "CWE": "CWE-401",
-    "name": "snapshot_copy memory leak",
+  "B01": {
+    "name": "积分条件矛盾",
     "File": "analyze/injected/defects.h",
-    "Line": 13,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "free(p) before returning",
-    "evidence": "ESBMC/case-1-before.txt -> case-1-after.txt",
-    "tool": "GPT-6.1 Sol",
-    "verdict": "true_positive"
+    "Line": 7,
+    "At": "whole_yuan >= 10 && whole_yuan < 10",
+    "scope": "隔离植入样本",
+    "evidence": "ESBMC/case-1-before.txt 和 test/local-fuzz.txt"
   },
-  {
-    "id": "I2",
-    "CWE": "CWE-415",
-    "name": "snapshot_release double free",
+  "B02": {
+    "name": "库存正数被判为缺货",
     "File": "analyze/injected/defects.h",
-    "Line": 20,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; successful allocation",
-    "fix": "remove the second free",
-    "evidence": "ESBMC/case-2-before.txt -> case-2-after.txt",
-    "tool": "GPT-6.1 Sol",
-    "verdict": "true_positive"
+    "Line": 19,
+    "At": "正库存分支返回 0",
+    "scope": "隔离植入样本",
+    "evidence": "ESBMC/case-2-before.txt"
   },
-  {
-    "id": "I3",
-    "CWE": "CWE-476",
-    "name": "first_byte null dereference",
+  "B03": {
+    "name": "按整元先截断导致折扣少算",
     "File": "analyze/injected/defects.h",
     "Line": 28,
-    "origin": "deliberately_injected",
-    "trigger": "compile with BROKEN; pass null",
-    "fix": "return -1 before dereferencing null",
-    "evidence": "ESBMC/case-3-before.txt -> case-3-after.txt",
-    "tool": "GPT-6.1 Sol",
-    "verdict": "true_positive"
+    "At": "cents - (cents / 100) * 10",
+    "scope": "隔离植入样本",
+    "evidence": "ESBMC/case-3-before.txt"
   }
-]
+}

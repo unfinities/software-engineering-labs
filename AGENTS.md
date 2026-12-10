@@ -1,5 +1,9 @@
 # 实验1提交仓库协作约定
 
+- 实验4交付续接：本人已修改 Word，并明确授权本次同步 GitHub、插入成功截图、导出 PDF 和制作课程提交包。选用本次本人实际编辑的文件并保留原件。只向当前仓库同步公开代码、测试和工程记录。
+
+- 实验4（2026-12-10）：用户确认植入样本改为积分、库存、折扣三类业务逻辑，按 [lab4 交接说明](lab4/README.md) 续接。先在本地交付可编辑 DOCX。收到报告意见或本人编辑后的文档后，以本人指定的 Word 文件为准。最终 PDF、课程 ZIP 和 GitHub 同步按当前聊天的确认顺序操作；实验四推送授权以最新确认内容为准。GitHub Actions 成功截图只使用此次正式工作流真实运行的结果。
+
 - 实验3（2026-11-02）：用户确认Windows本机C++图形应用、多账号多开、SQLite共享数据；桌面导航和性能口径适配，核心业务保留。lab3保存代码与实现UML，不改动实验1/2。已告知课程禁止AI撰写实验3报告；用户随后再次明确要求生成DOCX初稿供其修改，覆盖此前仅空白模板的选择。按此新指令提供标明AI辅助的初稿，不能伪造本人逐行检查或个人反思；用户修改后再转换PDF并制作正式提交ZIP。公开图片新增仅lab3/UML，截图和运行数据在private/lab3；测试自动登录只可在独立MARKET_UI_SMOKE目标，不得编入交付程序。
 
 - 实验3报告以private/lab3/实验报告.docx为本人编辑源；2026-11-03已收到本人修改，保留原DOCX字节与排版并只读转5页PDF，正式ZIP在private/submission中，校验清单为private/lab3/submission-manifest.json。后续同样不得重新运行早期生成器覆盖本人修改。private/lab3/submission-staging保留原离线code与UML，正式整理目录在private/submission下；CampusMarket-Windows-x64.zip仅为运行包。report-draft.md是AI初稿历史，当前修订状态见lab3/report-revision.md。

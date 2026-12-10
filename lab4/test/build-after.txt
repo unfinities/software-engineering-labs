@@ -1,15 +1,26 @@
+[  5%] Building C object CMakeFiles/sqlite.dir/<offline-sqlite>/sqlite-amalgamation-3540100/sqlite3.c.obj
+[ 10%] Linking C static library libsqlite.a
 [ 10%] Built target sqlite
 [ 15%] Building CXX object CMakeFiles/market_core.dir/src/database.cpp.obj
-[ 21%] Building CXX object CMakeFiles/market_core.dir/src/service.cpp.obj
-[ 26%] Linking CXX static library libmarket_core.a
+[ 21%] Building CXX object CMakeFiles/market_core.dir/src/security.cpp.obj
+[ 26%] Building CXX object CMakeFiles/market_core.dir/src/validation.cpp.obj
+[ 31%] Building CXX object CMakeFiles/market_core.dir/src/service.cpp.obj
+[ 36%] Linking CXX static library libmarket_core.a
 [ 36%] Built target market_core
-[ 42%] Linking CXX executable reliability_tests.exe
-[ 47%] Linking CXX executable CampusMarket.exe
-[ 52%] Linking CXX executable market_tests.exe
-[ 57%] Linking CXX executable validation_tests.exe
-[ 63%] Built target reliability_tests
+[ 42%] Building CXX object CMakeFiles/CampusMarket.dir/src/main.cpp.obj
+[ 47%] Building CXX object CMakeFiles/reliability_tests.dir/tests/reliability_test.cpp.obj
+[ 52%] Building CXX object CMakeFiles/market_tests.dir/tests/service_test.cpp.obj
+[ 57%] Building CXX object CMakeFiles/validation_tests.dir/tests/validation_test.cpp.obj
+[ 63%] Linking CXX executable validation_tests.exe
+[ 68%] Linking CXX executable reliability_tests.exe
 [ 68%] Built target validation_tests
-[ 73%] Built target market_tests
-[ 89%] Built target CampusMarket
+[ 73%] Building CXX object CMakeFiles/CampusMarket.dir/src/ui.cpp.obj
+[ 73%] Built target reliability_tests
+[ 78%] Building RC object CMakeFiles/CampusMarket.dir/app.rc.obj
+[ 84%] Building CXX object CMakeFiles/integration_tests.dir/tests/integration_test.cpp.obj
+[ 89%] Linking CXX executable market_tests.exe
 [ 94%] Linking CXX executable integration_tests.exe
-[100%] Built target integration_tests
+[ 94%] Built target market_tests
+[ 94%] Built target integration_tests
+[100%] Linking CXX executable CampusMarket.exe
+[100%] Built target CampusMarket

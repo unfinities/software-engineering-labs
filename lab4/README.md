@@ -1,34 +1,42 @@
-# 实验四：软件分析、测试与修复
+# 实验四　软件分析、测试与修复
 
-基线为本仓库实验三提交 `4f5864ddc6bf0e83d8ec0aac153f4d2263f9d200`。
-`project/` 为独立的实验四 C++20 桌面程序副本，保留实验一至三冻结材料。
+实验三基线为 `4f5864ddc6bf0e83d8ec0aac153f4d2263f9d200`。实验四在 `project/` 延续 Win32、C++20 和 SQLite 应用。2026-12-10 本地续作以 `6ccdac7` 为交接起点，按用户确认把植入样本更新为三类业务逻辑。
 
-- `analyze/CppCheck`：Cppcheck 2.22.0 XML 和抽样核验 JSON。
-- `analyze/ChatGPT`：本次模型分析提示、判断及复核证据。
-- `analyze/ESBMC`：ESBMC 8.8.0 的三组反例及修复后验证。
-- `analyze/injected`：三类刻意植入的缺陷，只供分析与测试，不进入应用构建。
-- `test/`：分析重现脚本、libFuzzer 目标及测试记录。
-- `.github/workflows/ci.yml`：Windows 全部测试和 Linux libFuzzer/ASan/UBSan。
+## 目录与证据
 
-报告先交付本地 `private/lab4/实验报告.docx` 供本人修订。当前为阶段成果，尚未制作最终 PDF、正式提交 ZIP 或最终标签。
+| 路径 | 内容 |
+| --- | --- |
+| `project/` | 完整应用源代码、CMake 和四组 CTest |
+| `analyze/CppCheck/` | 生产扫描、植入样本前后 XML、核对后的 TP/FP |
+| `analyze/ChatGPT/` | 复核问题、五项缺陷结论和相关证据 |
+| `analyze/ESBMC/` | 三项业务性质的反例、修复后验证、TP/FP |
+| `analyze/injected/` | 积分阈值 B01、库存状态 B02、折扣舍入 B03。定义 `BROKEN` 构建原缺陷版本 |
+| `test/` | 历史基线复现、本地测试记录、模糊测试脚本与保存的输入 |
+| `.github/workflows/ci.yml` | Windows 构建并执行全部 CTest，Linux 用 libFuzzer 测试生产解析器及 B01 |
 
-## 复现
+## 本地复现
 
-Windows：`cmake -S lab4/project -B build-lab4 -DBUILD_TESTING=ON`，
-`cmake --build build-lab4 --config Release`，
-`ctest --test-dir build-lab4 -C Release --output-on-failure -V`。
-可通过 `-DSQLITE_SOURCE_DIR=...` 指定实验三相同的 SQLite 离线源码。
+从仓库根目录执行。Windows 使用 MSVC 或 MinGW，离线时将 `<SQLite源码目录>` 替换为含 `sqlite3.c` 与 `sqlite3.h` 的目录。MinGW 配置需加 `-G "MinGW Makefiles"`。
 
-分析：`python lab4/test/run_analysis.py --cppcheck <工具绝对路径> --esbmc <工具绝对路径>`。
-模糊测试的完整编译、种子、运行次数及崩溃重放命令见工作流。
+```powershell
+cmake -S lab4/project -B build-lab4 -DBUILD_TESTING=ON "-DSQLITE_SOURCE_DIR=<SQLite源码目录>"
+cmake --build build-lab4 --config Release --parallel 4
+ctest --test-dir build-lab4 -C Release --output-on-failure -V
+python lab4/test/reproduce_baseline.py --work <新空目录> --sqlite <SQLite源码目录>
+python lab4/test/run_analysis.py --cppcheck <Cppcheck路径> --esbmc <ESBMC路径>
+python lab4/test/run_local_fuzz.py --compiler <GCC或Clang路径> --work <新空目录>
+```
 
-形式化验证仅覆盖独立的三种内存缺陷样本，并不代表验证了整个 Win32/SQLite 应用。
-生产代码的解析器直接提取为 `validation.cpp`，由 GUI、单元测试与 libFuzzer 共用，避免测试复制算法。
+基线复现脚本需从当前仓库读实验三的两个原始文件，在独立副本替换。默认使用 MinGW，可通过 `--generator` 指定 MSVC。当前环境在已有离线工具目录使用 MinGW GCC 16.2.0、CMake 4.4.5、SQLite 3.54.1。分析使用 Cppcheck 2.22.0、ESBMC 8.8.0。
 
-## 工具文档
+## 本地结果
 
-- [Cppcheck 官方手册](https://cppcheck.sourceforge.io/manual.html)
-- [ESBMC 官方仓库与发布](https://github.com/esbmc/esbmc)
-- [LLVM libFuzzer 文档](https://llvm.org/docs/LibFuzzer.html)
+- 基线负向回归两项失败。修复后 CTest 4/4 通过，覆盖 21 个价格用例、11 个日期用例，一条跨 7 个模块的集成链，以及原业务规则测试。
+- Cppcheck、ESBMC、ChatGPT 分别识别出 2/3、3/3、3/3 个植入样本。ESBMC 修复后在三条性质限定的输入区间 [0,10000] 内验证通过。
+- 本地变异驱动同时用于生产解析器和隔离样本。生产解析器与修复后的积分样本各执行 50,007 个输入。保存的 `test/loyalty-counterexample.txt` 可在修复前触发积分断言，修复后同一输入通过。
 
-测试仅使用隔离临时目录和随机生成的测试凭据，公开日志不含真实账号、联系方式或运行数据库。
+## 报告与提交交接
+
+1. 本人已修改实验四报告并授权后续交付。以本人修改的 Word 为报告原件，另存插入 CI 截图的版本。`private/lab4/` 保存个人报告与运行证据。
+2. GitHub 使用本仓库 `origin` 的 `main`。按仓库流程审阅差异并运行提交检查。课程截图取对应代码提交的 [GitHub Actions 工作流](https://github.com/unfinities/software-engineering-labs/actions/workflows/ci.yml)，核对推送事件、工作流名和完成状态。
+3. 将含真实 CI 截图的 Word 转为正式 PDF。课程包 `实验4_学号_姓名.zip` 的顶层文件夹含 `实验报告.pdf`、`project/`、`analyze/` 和 `test/`。离线源代码交付沿用实验三的 SQLite 版本。个人报告、运行截图及课程 ZIP 保存在本地。课程平台由本人提交，截止时间为 2026-12-19 00:10。
