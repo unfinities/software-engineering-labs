@@ -9,6 +9,14 @@ SPEC.loader.exec_module(SCAN)
 
 
 class PublicScanTests(unittest.TestCase):
+    def test_lab5_build_files_are_scanned_as_text_only_at_reviewed_paths(self):
+        for name in ("lab5/code/Dockerfile", "lab5/code/.dockerignore", "lab5/code/app/schema.sql"):
+            with self.subTest(name=name):
+                self.assertEqual(SCAN.scan_content(name, b"plain text"), [])
+                self.assertIn("binary-content", SCAN.scan_content(name, b"\x00"))
+                self.assertIn("credential-assignment", SCAN.scan_content(name, b"pass" + b"word=" + b"x"*16))
+        self.assertIn("unreviewed-file-type", SCAN.scan_content("lab5/code/app/dump.sql", b"data"))
+
     def test_public_content(self):
         self.assertEqual(SCAN.scan_content("requirements.md", "没有凭据的需求框架".encode()), [])
 

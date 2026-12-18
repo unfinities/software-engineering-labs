@@ -95,6 +95,8 @@ def scan_content(name, data):
             issues.append("unreadable-png")
         return sorted(set(issues))
     allowed = (path.suffix.lower() in TEXT_SUFFIXES or basename in {".gitignore", ".gitattributes", ".env.example", ".clang-format"}
+               or path.as_posix() in {"lab5/code/Dockerfile", "lab5/code/.dockerignore",
+                                      "lab5/code/app/schema.sql"}
                or (len(path.parts) == 2 and path.parts[0] == ".githooks"))
     if not allowed:
         issues.append("unreviewed-file-type")
